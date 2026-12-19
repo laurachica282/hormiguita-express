@@ -1,0 +1,11 @@
+@Hormiguita.Api_HostAddress = http://localhost:5179
+
+GET {{Hormiguita.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Hormiguita.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

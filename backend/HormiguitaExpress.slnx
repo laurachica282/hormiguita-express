@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hormiguita.Api/Hormiguita.Api.csproj" />
+    <Project Path="src/Hormiguita.Application/Hormiguita.Application.csproj" />
+    <Project Path="src/Hormiguita.Domain/Hormiguita.Domain.csproj" />
+    <Project Path="src/Hormiguita.Infrastructure/Hormiguita.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hormiguita.Domain.Tests/Hormiguita.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
