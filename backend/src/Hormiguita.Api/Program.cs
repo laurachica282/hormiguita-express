@@ -1,23 +1,44 @@
+using System.Text.Json.Serialization;
+using Hormiguita.Api.Configuracion;
+using Hormiguita.Api.Errores;
+using Hormiguita.Application;
+using Hormiguita.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddAplicacion();
+builder.Services.AddInfraestructura(builder.Configuration);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = ctx =>
+    ctx.ProblemDetails.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier);
+builder.Services.AddExceptionHandler<ManejadorGlobalExcepciones>();
+
+builder.Services.AddSeguridadJwt(builder.Configuration);
+builder.Services.AddCors(o => o.AddPolicy("frontend", p => p
+    .WithOrigins(builder.Configuration.GetSection("Cors:Origenes").Get<string[]>() ?? ["http://localhost:4200"])
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
+builder.Services.AddSwaggerDocumentado();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+await app.Services.InicializarBaseDatosAsync();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
-
+app.UseCors("frontend");
+app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
