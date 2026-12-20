@@ -1,0 +1,189 @@
+:root {
+    --tierra: #6b4f3a;
+    --tierra-osc: #3e2c20;
+    --hoja: #4f8a4b;
+    --hoja-clara: #e3f0dc;
+    --miel: #f2b134;
+    --miel-clara: #fff3d6;
+    --fresa: #d9534f;
+    --fresa-clara: #fde4e3;
+    --papel: #fffaf1;
+    --borde: #e6d9c6;
+    --texto: #2f2620;
+    --suave: #7a6a5c;
+    --radio: 16px;
+    --sombra: 0 6px 18px rgba(62, 44, 32, 0.12);
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+    color: var(--texto);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f7efe1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%236b4f3a' stroke-opacity='0.14' stroke-width='3' stroke-linecap='round' stroke-dasharray='1 9'%3E%3Cpath d='M0 40 Q40 10 80 40 T160 40'/%3E%3Cpath d='M0 120 Q40 150 80 120 T160 120'/%3E%3C/g%3E%3C/svg%3E");
+
+    h1,
+    h2,
+    h3 {
+        color: var(--tierra-osc);
+        margin: 0 0 .5rem;
+    }
+
+    .tarjeta {
+        background: var(--papel);
+        border: 2px solid var(--borde);
+        border-radius: var(--radio);
+        box-shadow: var(--sombra);
+        padding: 1.25rem;
+    }
+
+    .mascota {
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .campo {
+        display: flex;
+        flex-direction: column;
+        gap: .3rem;
+    }
+
+    .campo label {
+        font-weight: 700;
+        font-size: .85rem;
+        color: var(--tierra);
+    }
+
+    .campo input,
+    .campo select {
+        padding: .65rem .8rem;
+        border: 2px solid var(--borde);
+        border-radius: 12px;
+        font: inherit;
+        background: white;
+        transition: border-color .15s, box-shadow .15s;
+    }
+
+    .campo input:focus,
+    .campo select:focus {
+        outline: none;
+        border-color: var(--hoja);
+        box-shadow: 0 0 0 3px var(--hoja-clara);
+    }
+
+    .campo.con-error input,
+    .campo.con-error select {
+        border-color: var(--fresa);
+    }
+
+    .error {
+        color: var(--fresa);
+        font-size: .8rem;
+    }
+
+    .opcional {
+        font-weight: 400;
+        color: var(--suave);
+    }
+
+    .rejilla {
+        display: grid;
+        gap: .9rem;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+
+    .boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .4rem;
+        border: none;
+        border-radius: 999px;
+        padding: .7rem 1.3rem;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        background: var(--hoja);
+        color: white;
+        box-shadow: var(--sombra);
+        transition: transform .1s, filter .15s;
+    }
+
+    .boton:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+
+    .boton:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .boton.secundario {
+        background: var(--miel);
+        color: var(--tierra-osc);
+    }
+
+    .boton.fantasma {
+        background: transparent;
+        color: var(--tierra);
+        box-shadow: none;
+        border: 2px solid var(--borde);
+    }
+
+    .aviso {
+        border-radius: 12px;
+        padding: .8rem 1rem;
+    }
+
+    .aviso.peligro {
+        background: var(--fresa-clara);
+        color: #8a2a27;
+    }
+
+    .aviso.info {
+        background: var(--hoja-clara);
+        color: #2d5a2a;
+    }
+
+    @keyframes caminar {
+        0% {
+            transform: translateX(-10px) rotate(-4deg);
+        }
+
+        50% {
+            transform: translateX(10px) rotate(4deg);
+        }
+
+        100% {
+            transform: translateX(-10px) rotate(-4deg);
+        }
+    }
+
+    .caminando {
+        display: inline-block;
+        animation: caminar 1.6s ease-in-out infinite;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+
+        .no-imprimir {
+            display: none !important;
+        }
+
+        .tarjeta {
+            box-shadow: none;
+            border-color: #999;
+        }
+    }
+}
