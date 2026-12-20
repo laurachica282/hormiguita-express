@@ -15,3 +15,9 @@ export const invitadoGuard: CanActivateFn = () => {
   const router = inject(Router);
   return auth.tokenVigente() ? router.createUrlTree(['/envios/nuevo']) : true;
 };
+
+export const coordinadorGuard: CanActivateFn = () => {
+  const auth = inject(AuthStore);
+  const router = inject(Router);
+  return auth.esCoordinador() ? true : router.createUrlTree(['/envios/nuevo']);
+};

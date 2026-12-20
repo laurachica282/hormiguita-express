@@ -4,6 +4,7 @@ using Hormiguita.Application.Envios;
 using Hormiguita.Application.Puertos.Entrada;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Hormiguita.Domain.Usuarios;
 
 namespace Hormiguita.Api.Controllers;
 
@@ -51,12 +52,12 @@ public sealed class EnviosController(IRegistrarEnvio registrar, IObtenerEnvio ob
 
 [ApiController]
 [Route("api/reportes")]
-[Authorize]
+[Authorize(Roles = Roles.Coordinador)]
 [Produces("application/json")]
 public sealed class ReportesController(IListarEnvios listar) : ControllerBase
 {
     /// <summary>Todas las ventas registradas, más recientes primero.</summary>
-    [HttpGet("ventas")]
+    [HttpGet("ventas")] 
     [ProducesResponseType<IReadOnlyList<EnvioResumenResponse>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<IReadOnlyList<EnvioResumenResponse>>> Ventas(CancellationToken ct) =>

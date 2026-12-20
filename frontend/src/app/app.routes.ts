@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, invitadoGuard } from './core/auth/auth.guard';
+import { authGuard, invitadoGuard, coordinadorGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -28,6 +28,11 @@ export const routes: Routes = [
       },
       {
         path: 'reportes/ventas',
+        loadComponent: () => import('./domains/reportes/feature/reporte-ventas.page').then((m) => m.ReporteVentasPage),
+      },
+      {
+        path: 'reportes/ventas',
+        canActivate: [coordinadorGuard],
         loadComponent: () => import('./domains/reportes/feature/reporte-ventas.page').then((m) => m.ReporteVentasPage),
       },
       { path: '', pathMatch: 'full', redirectTo: 'envios/nuevo' },

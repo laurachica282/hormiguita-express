@@ -24,6 +24,7 @@ export class AuthStore {
   readonly token = computed(() => this._sesion()?.token ?? null);
   readonly usuario = computed(() => this._sesion()?.usuario ?? null);
   readonly estaAutenticado = computed(() => this._sesion() !== null);
+  readonly esCoordinador = computed(() => this._sesion()?.usuario.rol === 'Coordinador');
 
   constructor() {
     effect((onCleanup) => {

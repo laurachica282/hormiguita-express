@@ -13,10 +13,12 @@ import { AuthStore } from '../auth/auth.store';
       </a>
       <nav>
         <a routerLink="/envios/nuevo" routerLinkActive="activo">🐢 Nuevo envío</a>
+        @if (auth.esCoordinador()) {
         <a routerLink="/reportes/ventas" routerLinkActive="activo">🐘 Reporte de ventas</a>
+        }
       </nav>
       <div class="usuario">
-        <span>🦉 {{ auth.usuario()?.nombreCompleto }}</span>
+      <span>🦉 {{ auth.usuario()?.nombreCompleto }} · {{ auth.usuario()?.rol }}</span>
         <button class="boton fantasma" type="button" (click)="auth.cerrarSesion()">Salir</button>
       </div>
     </header>

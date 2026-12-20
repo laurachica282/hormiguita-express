@@ -56,7 +56,8 @@ internal sealed class EjemplosErrorOperationFilter : IOperationFilter
         ["401"] = () => Problema(401, "No autenticado", "Debes enviar un token JWT válido.", "TOKEN_AUSENTE_O_INVALIDO"),
         ["404"] = () => Problema(404, "Recurso no encontrado", "No existe una remesa con identificador '999'.", "NO_ENCONTRADO"),
         ["422"] = () => Problema(422, "Regla de negocio incumplida",
-            "El paquete mide 1.35 m³ y el máximo es 1.2 m³. Venta bloqueada.", "VOLUMEN_EXCEDIDO")
+            "El paquete mide 1.35 m³ y el máximo es 1.2 m³. Venta bloqueada.", "VOLUMEN_EXCEDIDO"),
+        ["403"] = () => Problema(403, "Acceso denegado", "No tienes permisos para esta operación.", "ACCESO_DENEGADO"),
     };
 
     public void Apply(OpenApiOperation operation, OperationFilterContext context)

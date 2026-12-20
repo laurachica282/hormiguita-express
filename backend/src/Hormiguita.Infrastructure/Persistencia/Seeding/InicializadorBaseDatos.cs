@@ -29,7 +29,7 @@ public sealed class InicializadorBaseDatos(
         foreach (var c in DatosIniciales.Ciudades)
             await InsertarSiNoExisteAsync(db.Ciudades, x => x.Codigo == c.Codigo, c, ct);
 
-        await SembrarUsuarioAsync(ct);
+        await SembrarUsuariosAsync(ct);
 
         var insertados = await db.SaveChangesAsync(ct);
         logger.LogInformation("Seeding terminado. Registros nuevos: {Cantidad}", insertados);
@@ -41,21 +41,26 @@ public sealed class InicializadorBaseDatos(
         if (!await tabla.AnyAsync(existe, ct)) tabla.Add(nuevo);
     }
 
-    private async Task SembrarUsuarioAsync(CancellationToken ct)
+    private async Task SembrarUsuariosAsync(CancellationToken ct)
     {
-        var u = DatosIniciales.UsuarioPrueba;
-        if (await db.Usuarios.AnyAsync(x => x.NombreUsuario == u.NombreUsuario, ct)) return;
+        foreach (var u in DatosIniciales.UsuariosPrueba)
+        {
+            if (await db.Usuarios.AnyAsync(x => x.NombreUsuario == u.NombreUsuario, ct)) continue;
 
-        var usuario = new Usuario(Guid.CreateVersion7(), u.NombreUsuario, u.NombreCompleto, u.Rol);
-        usuario.EstablecerHash(contrasenas.Hashear(usuario, u.Contrasena));
-        db.Usuarios.Add(usuario);
+            var usuario = new Usuario(Guid.CreateVersion7(), u.NombreUsuario, u.NombreCompleto, u.Rol);
+            usuario.EstablecerHash(contrasenas.Hashear(usuario, u.Contrasena));
+            db.Usuarios.Add(usuario);
+        }
     }
 }
 
 internal static class DatosIniciales
 {
-    public static readonly (string NombreUsuario, string NombreCompleto, string Rol, string Contrasena) UsuarioPrueba =
-        ("operador", "Operador Logístico de Prueba", "Operador", "Hormiga2026*");
+    public static readonly (string NombreUsuario, string NombreCompleto, string Rol, string Contrasena)[] UsuariosPrueba =
+        [
+            ("operador", "Operador Logístico de Prueba", Roles.Operador, "Hormiga2026*"),
+            ("coordinador", "Coordinadora Logística de Prueba", Roles.Coordinador, "Hormiga2026*")
+        ];
 
     public static IEnumerable<ParametroTarifa> Parametros =>
     [
