@@ -1,0 +1,93 @@
+.barra {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.documento {
+    max-width: 780px;
+    margin: 0 auto;
+    background: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--tierra);
+    padding-bottom: .8rem;
+}
+
+.numero {
+    text-align: right;
+    font-size: .85rem;
+}
+
+.numero b {
+    font-size: 1.6rem;
+    color: var(--hoja);
+}
+
+.fecha {
+    color: var(--suave);
+    font-size: .9rem;
+}
+
+.dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+section {
+    border: 1px dashed var(--borde);
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    margin-bottom: 1rem;
+}
+
+section p {
+    margin: .2rem 0;
+}
+
+h3 {
+    font-size: 1rem;
+    margin-top: .8rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: .55rem .4rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    text-align: right;
+}
+
+.total th,
+.total td {
+    font-size: 1.15rem;
+    font-weight: 900;
+    background: var(--miel-clara);
+}
+
+.firma {
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 600px) {
+    .dos {
+        grid-template-columns: 1fr;
+    }
+}
