@@ -5,6 +5,8 @@ using Hormiguita.Application.Puertos.Entrada;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Hormiguita.Domain.Usuarios;
+using Hormiguita.Api.Configuracion;
+using Microsoft.AspNetCore.RateLimiting;    
 
 namespace Hormiguita.Api.Controllers;
 
@@ -19,6 +21,8 @@ public sealed class AuthController(IAutenticarUsuario autenticar) : ControllerBa
     [ProducesResponseType<LoginResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [EnableRateLimiting(LimiteIntentos.PoliticaLogin)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<LoginResponse>> Login([FromBody] LoginRequest request, CancellationToken ct) =>
         Ok(await autenticar.EjecutarAsync(request, ct));
 }

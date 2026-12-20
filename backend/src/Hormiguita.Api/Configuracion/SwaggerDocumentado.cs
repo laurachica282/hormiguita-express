@@ -58,6 +58,8 @@ internal sealed class EjemplosErrorOperationFilter : IOperationFilter
         ["422"] = () => Problema(422, "Regla de negocio incumplida",
             "El paquete mide 1.35 m³ y el máximo es 1.2 m³. Venta bloqueada.", "VOLUMEN_EXCEDIDO"),
         ["403"] = () => Problema(403, "Acceso denegado", "No tienes permisos para esta operación.", "ACCESO_DENEGADO"),
+        ["429"] = () => Problema(429, "Demasiados intentos",
+    "Hiciste demasiados intentos de inicio de sesión. Espera un minuto e intenta de nuevo.", "DEMASIADOS_INTENTOS"),
     };
 
     public void Apply(OpenApiOperation operation, OperationFilterContext context)
